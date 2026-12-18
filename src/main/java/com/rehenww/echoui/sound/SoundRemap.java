@@ -22,6 +22,29 @@ public final class SoundRemap {
         EXACT.put("entity.player.attack.knockback", EchoSound.COMBAT_HIT);
         EXACT.put("entity.player.attack.weak", EchoSound.COMBAT_HIT);
         EXACT.put("entity.player.attack.crit", EchoSound.COMBAT_CRIT);
+
+        // armor: tiap bahan punya suara sendiri
+        EXACT.put("item.armor.equip_leather", EchoSound.ARMOR_LEATHER);
+        EXACT.put("item.armor.equip_chain", EchoSound.ARMOR_CHAIN);
+        EXACT.put("item.armor.equip_iron", EchoSound.ARMOR_IRON);
+        EXACT.put("item.armor.equip_gold", EchoSound.ARMOR_GOLD);
+        EXACT.put("item.armor.equip_diamond", EchoSound.ARMOR_DIAMOND);
+        EXACT.put("item.armor.equip_netherite", EchoSound.ARMOR_NETHERITE);
+        EXACT.put("item.armor.equip_turtle", EchoSound.ARMOR_TURTLE);
+        EXACT.put("item.armor.equip_elytra", EchoSound.ARMOR_ELYTRA);
+        EXACT.put("item.shield.block", EchoSound.ARMOR_SHIELD_BLOCK);
+
+        // tools
+        EXACT.put("item.axe.strip", EchoSound.TOOL_AXE_STRIP);
+        EXACT.put("item.axe.scrape", EchoSound.TOOL_AXE_STRIP);
+        EXACT.put("item.axe.wax_off", EchoSound.TOOL_AXE_STRIP);
+        EXACT.put("item.shovel.flatten", EchoSound.TOOL_SHOVEL);
+        EXACT.put("item.hoe.till", EchoSound.TOOL_HOE);
+        EXACT.put("entity.player.attack.sweep", EchoSound.TOOL_SWEEP);
+        EXACT.put("entity.arrow.shoot", EchoSound.TOOL_BOW);
+        EXACT.put("item.crossbow.shoot", EchoSound.TOOL_CROSSBOW);
+        EXACT.put("item.trident.throw", EchoSound.TOOL_TRIDENT);
+        EXACT.put("item.flintandsteel.use", EchoSound.TOOL_FLINT_STEEL);
     }
 
     private SoundRemap() {
@@ -32,8 +55,14 @@ public final class SoundRemap {
         if (exact != null) {
             return exact;
         }
-        if (path.startsWith("item.armor.equip")) {
-            return EchoSound.ITEM_EQUIP;
+        if (path.startsWith("item.bucket.fill")) {
+            return EchoSound.TOOL_BUCKET_FILL;
+        }
+        if (path.startsWith("item.bucket.empty")) {
+            return EchoSound.TOOL_BUCKET_EMPTY;
+        }
+        if (path.startsWith("item.armor.equip") || path.startsWith("item.armor.unequip")) {
+            return EchoSound.ITEM_EQUIP; // equip_generic, armor serigala, dst
         }
         if (path.startsWith("entity.player.hurt")) {
             return EchoSound.COMBAT_HURT;

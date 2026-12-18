@@ -196,5 +196,119 @@
       "echoui:env/night_1",
       "echoui:env/night_2"
     ]
+  },
+  "armor.leather": {
+    "sounds": [
+      "echoui:armor/leather_1",
+      "echoui:armor/leather_2"
+    ]
+  },
+  "armor.chain": {
+    "sounds": [
+      "echoui:armor/chain_1",
+      "echoui:armor/chain_2"
+    ]
+  },
+  "armor.iron": {
+    "sounds": [
+      "echoui:armor/iron_1",
+      "echoui:armor/iron_2"
+    ]
+  },
+  "armor.gold": {
+    "sounds": [
+      "echoui:armor/gold_1",
+      "echoui:armor/gold_2"
+    ]
+  },
+  "armor.diamond": {
+    "sounds": [
+      "echoui:armor/diamond_1",
+      "echoui:armor/diamond_2"
+    ]
+  },
+  "armor.netherite": {
+    "sounds": [
+      "echoui:armor/netherite_1",
+      "echoui:armor/netherite_2"
+    ]
+  },
+  "armor.turtle": {
+    "sounds": [
+      "echoui:armor/turtle_1",
+      "echoui:armor/turtle_2"
+    ]
+  },
+  "armor.elytra": {
+    "sounds": [
+      "echoui:armor/elytra_1",
+      "echoui:armor/elytra_2"
+    ]
+  },
+  "armor.shield_block": {
+    "sounds": [
+      "echoui:armor/shield_block_1",
+      "echoui:armor/shield_block_2"
+    ]
+  },
+  "tool.axe_strip": {
+    "sounds": [
+      "echoui:tool/axe_strip_1",
+      "echoui:tool/axe_strip_2"
+    ]
+  },
+  "tool.shovel": {
+    "sounds": [
+      "echoui:tool/shovel_1",
+      "echoui:tool/shovel_2"
+    ]
+  },
+  "tool.hoe": {
+    "sounds": [
+      "echoui:tool/hoe_1",
+      "echoui:tool/hoe_2"
+    ]
+  },
+  "tool.sweep": {
+    "sounds": [
+      "echoui:tool/sweep_1",
+      "echoui:tool/sweep_2"
+    ]
+  },
+  "tool.bow": {
+    "sounds": [
+      "echoui:tool/bow_1",
+      "echoui:tool/bow_2"
+    ]
+  },
+  "tool.crossbow": {
+    "sounds": [
+      "echoui:tool/crossbow_1",
+      "echoui:tool/crossbow_2"
+    ]
+  },
+  "tool.trident": {
+    "sounds": [
+      "echoui:tool/trident_1",
+      "echoui:tool/trident_2"
+    ]
+  },
+  "tool.bucket_fill": {
+    "sounds": [
+      "echoui:tool/bucket_fill_1",
+      "echoui:tool/bucket_fill_2"
+    ]
+  },
+  "tool.bucket_empty": {
+    "sounds": [
+      "echoui:tool/bucket_empty_1",
+      "echoui:tool/bucket_empty_2"
+    ]
+  },
+  "tool.flint_steel": {
+    "sounds": [
+      "echoui:tool/flint_steel_1",
+      "echoui:tool/flint_steel_2"
+    ]
   }
 }

@@ -1,7 +1,7 @@
 # EchoUI
 
-Mod suara client-side untuk **Fabric 1.21.1**. Mengganti suara inventory, GUI, tombol, dan item dengan
-33 efek suara original, plus suara combat dan audio lingkungan. Dirancang ringan untuk HP.
+Mod suara client-side untuk **Fabric 1.21.1**. Mengganti suara inventory, GUI, tombol, item, tools, dan armor dengan
+52 efek suara original, plus suara combat dan audio lingkungan. Dirancang ringan untuk HP.
 
 Tidak perlu dipasang di server, tidak mendaftarkan apa pun ke registry, jadi aman di server vanilla.
 
@@ -13,6 +13,7 @@ Tidak perlu dipasang di server, tidak mendaftarkan apa pun ke registry, jadi ama
 | V1.1 | Variasi acak, kontrol pitch, suara combat, audio lingkungan |
 | V1.2 | Import suara custom, profil suara, pratinjau, mute per suara |
 | V1.3 | GUI khusus, animasi menu, visual sound settings, preset dan tema |
+| V1.4 | Suara tools (kapak, sekop, cangkul, busur, ember, korek api, dst) dan armor per bahan (kulit, rantai, besi, emas, berlian, netherite, kura-kura, elytra, perisai) |
 
 ## Cara membuka pengaturan
 
@@ -23,7 +24,7 @@ Tidak perlu dipasang di server, tidak mendaftarkan apa pun ke registry, jadi ama
 ## Tab pengaturan
 
 - **Volume**: volume utama dan per kategori, meter aktivitas live, pitch, variasi acak, opsi
-- **Suara**: daftar 33 efek, ketuk untuk pratinjau, chip kanan untuk mute
+- **Suara**: daftar 52 efek, ketuk untuk pratinjau, chip kanan untuk mute
 - **Profil**: 6 preset bawaan (Default, Soft, Crisp, Deep, Minimal, Battery Saver) dan profil buatan sendiri
 - **Custom**: import suara sendiri
 - **Tema**: 5 tema warna, animasi, mode performa

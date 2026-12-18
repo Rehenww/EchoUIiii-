@@ -7,7 +7,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * Daftar seluruh efek suara EchoUI (33 buah: 25 dasar + 8 advanced).
+ * Daftar seluruh efek suara EchoUI (52 buah: 25 dasar + 8 advanced + 19 tools dan armor).
  * Kunci event = "{prefix}.{name}", contoh "button.click" -> echoui:button.click di sounds.json.
  */
 public enum EchoSound {
@@ -43,6 +43,29 @@ public enum EchoSound {
     ITEM_EQUIP(EchoCategory.ITEM, "equip", 0.60f, 80),
     ITEM_CRAFT(EchoCategory.ITEM, "craft", 0.70f, 80),
     ITEM_LEVELUP(EchoCategory.ITEM, "levelup", 0.70f, 500),
+
+    // ---- Armor (9)
+    ARMOR_LEATHER(EchoCategory.ARMOR, "leather", 0.60f, 80),
+    ARMOR_CHAIN(EchoCategory.ARMOR, "chain", 0.60f, 80),
+    ARMOR_IRON(EchoCategory.ARMOR, "iron", 0.70f, 80),
+    ARMOR_GOLD(EchoCategory.ARMOR, "gold", 0.60f, 80),
+    ARMOR_DIAMOND(EchoCategory.ARMOR, "diamond", 0.60f, 80),
+    ARMOR_NETHERITE(EchoCategory.ARMOR, "netherite", 0.75f, 80),
+    ARMOR_TURTLE(EchoCategory.ARMOR, "turtle", 0.65f, 80),
+    ARMOR_ELYTRA(EchoCategory.ARMOR, "elytra", 0.60f, 80),
+    ARMOR_SHIELD_BLOCK(EchoCategory.ARMOR, "shield_block", 0.80f, 60),
+
+    // ---- Tools (10)
+    TOOL_AXE_STRIP(EchoCategory.TOOL, "axe_strip", 0.70f, 60),
+    TOOL_SHOVEL(EchoCategory.TOOL, "shovel", 0.65f, 80),
+    TOOL_HOE(EchoCategory.TOOL, "hoe", 0.65f, 80),
+    TOOL_SWEEP(EchoCategory.TOOL, "sweep", 0.60f, 60),
+    TOOL_BOW(EchoCategory.TOOL, "bow", 0.70f, 80),
+    TOOL_CROSSBOW(EchoCategory.TOOL, "crossbow", 0.70f, 80),
+    TOOL_TRIDENT(EchoCategory.TOOL, "trident", 0.70f, 80),
+    TOOL_BUCKET_FILL(EchoCategory.TOOL, "bucket_fill", 0.65f, 80),
+    TOOL_BUCKET_EMPTY(EchoCategory.TOOL, "bucket_empty", 0.65f, 80),
+    TOOL_FLINT_STEEL(EchoCategory.TOOL, "flint_steel", 0.65f, 80),
 
     // ---- Combat (4)
     COMBAT_HIT(EchoCategory.COMBAT, "hit", 0.90f, 60),

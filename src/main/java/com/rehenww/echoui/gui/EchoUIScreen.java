@@ -563,6 +563,8 @@ public class EchoUIScreen extends Screen {
             case GUI -> EchoSound.GUI_SELECT;
             case BUTTON -> EchoSound.BUTTON_CLICK;
             case ITEM -> EchoSound.ITEM_PICKUP;
+            case TOOL -> EchoSound.TOOL_AXE_STRIP;
+            case ARMOR -> EchoSound.ARMOR_IRON;
             case COMBAT -> EchoSound.COMBAT_HIT;
             case ENVIRONMENT -> EchoSound.ENV_NIGHT;
         };

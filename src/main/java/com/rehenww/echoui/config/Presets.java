@@ -30,6 +30,8 @@ public final class Presets {
         p.categoryVolume.put(EchoCategory.GUI.name(), gui);
         p.categoryVolume.put(EchoCategory.BUTTON.name(), btn);
         p.categoryVolume.put(EchoCategory.ITEM.name(), item);
+        p.categoryVolume.put(EchoCategory.TOOL.name(), item);
+        p.categoryVolume.put(EchoCategory.ARMOR.name(), item);
         p.categoryVolume.put(EchoCategory.COMBAT.name(), combat);
         p.categoryVolume.put(EchoCategory.ENVIRONMENT.name(), env);
         p.pitchShift = pitch;

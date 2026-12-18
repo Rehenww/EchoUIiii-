@@ -301,6 +301,130 @@ def env_night(fm, rng, v):
     return sig * np.sin(np.pi * t / 3.0) ** 0.5
 
 
+def clink(f, tau=0.05):
+    """Dentingan logam: tiga parsial tidak harmonis dengan peluruhan cepat."""
+    t = tarr(tau * 6)
+    sig = np.zeros_like(t)
+    for ratio, g in ((1.0, 1.0), (2.76, 0.55), (5.4, 0.3)):
+        sig += g * np.sin(2 * np.pi * f * ratio * t)
+    return sig * np.exp(-t / tau)
+
+
+# ---- armor
+def armor_leather(fm, rng, v):
+    return mix(0.36, [(whoosh(0.2, 600, 4500, rng), 0, 0.45),
+                      (lp(noise(0.12, rng), 1400) * env_exp(int(SR * 0.12), 0.04, 0.002), 0.05, 0.5),
+                      (sweep(150 * fm, 95 * fm, 0.09, 0.03), 0.07, 0.4)])
+
+
+def armor_chain(fm, rng, v):
+    parts = [(whoosh(0.15, 1500, 6000, rng), 0, 0.25)]
+    for i, at in enumerate((0.0, 0.03, 0.065, 0.1, 0.14)):
+        parts.append((clink((2800 + 600 * rng.random()) * fm, 0.03), at, 0.5 - i * 0.05))
+    return mix(0.45, parts)
+
+
+def armor_iron(fm, rng, v):
+    return mix(0.42, [(clink(1500 * fm, 0.04), 0, 0.8), (clink(2300 * fm, 0.03), 0.012, 0.5),
+                      (sweep(200 * fm, 120 * fm, 0.1, 0.04), 0, 0.7), (click(rng, 6, 2500), 0, 0.5)])
+
+
+def armor_gold(fm, rng, v):
+    return mix(0.6, [(clink(2400 * fm, 0.12), 0, 0.7), (clink(3100 * fm, 0.1), 0.04, 0.5),
+                     (sweep(300 * fm, 200 * fm, 0.08, 0.03), 0, 0.3), (whoosh(0.12, 1000, 5000, rng), 0, 0.2)])
+
+
+def armor_diamond(fm, rng, v):
+    t = tarr(0.8)
+    sig = np.zeros_like(t)
+    for ratio, g in ((1, 1.0), (2, 0.6), (3, 0.4), (4.5, 0.25)):
+        sig += g * np.sin(2 * np.pi * 1800 * fm * ratio * t) * np.exp(-t / (0.4 / (1 + 0.2 * (ratio - 1))))
+    sig *= np.minimum(1.0, t / 0.002)
+    return mix(0.85, [(sig, 0, 0.8), (click(rng, 3, 5000), 0, 0.4)])
+
+
+def armor_netherite(fm, rng, v):
+    return mix(0.6, [(sweep(110 * fm, 60 * fm, 0.22, 0.09), 0, 1.0),
+                     (lp(noise(0.2, rng), 800) * env_exp(int(SR * 0.2), 0.06, 0.002), 0, 0.6),
+                     (clink(900 * fm, 0.06), 0.01, 0.4)])
+
+
+def armor_turtle(fm, rng, v):
+    return mix(0.4, [(sweep(280 * fm, 180 * fm, 0.1, 0.05), 0, 0.9),
+                     (sweep(420 * fm, 280 * fm, 0.08, 0.04), 0.1, 0.6), (click(rng, 4, 2000), 0, 0.3)])
+
+
+def armor_elytra(fm, rng, v):
+    t = tarr(0.2)
+    am = 0.6 + 0.4 * np.sin(2 * np.pi * 22 * t)
+    return mix(0.55, [(whoosh(0.2, 500, 3500, rng) * am, 0, 0.6), (whoosh(0.2, 600, 4000, rng) * am, 0.22, 0.5)])
+
+
+def armor_shield_block(fm, rng, v):
+    return mix(0.32, [(sweep(260 * fm, 120 * fm, 0.1, 0.04), 0, 0.9), (click(rng, 6, 2500), 0, 0.7),
+                      (clink(1200 * fm, 0.04), 0, 0.5)])
+
+
+# ---- tools
+def tool_axe_strip(fm, rng, v):
+    return mix(0.3, [(sweep(300 * fm, 180 * fm, 0.07, 0.03), 0, 0.9),
+                     (lp(noise(0.08, rng), 2200) * env_exp(int(SR * 0.08), 0.03, 0.001), 0, 0.6),
+                     (hp(noise(0.03, rng), 3500) * env_exp(int(SR * 0.03), 0.01, 0.0005), 0.02, 0.5)])
+
+
+def tool_shovel(fm, rng, v):
+    return mix(0.45, [(whoosh(0.3, 400, 2600, rng), 0, 0.7),
+                      (lp(noise(0.1, rng), 1800) * env_exp(int(SR * 0.1), 0.04, 0.002), 0.2, 0.5),
+                      (sweep(180 * fm, 110 * fm, 0.08, 0.04), 0.22, 0.4)])
+
+
+def tool_hoe(fm, rng, v):
+    return mix(0.32, [(sweep(200 * fm, 120 * fm, 0.1, 0.05), 0, 0.9),
+                      (bp(noise(0.15, rng), 400, 1800) * env_exp(int(SR * 0.15), 0.07, 0.002), 0, 0.5)])
+
+
+def tool_sweep(fm, rng, v):
+    return mix(0.4, [(whoosh(0.22, 2000, 9000, rng, False), 0, 0.8), (tone(2600 * fm, 0.2, 0.05, (1, .3)), 0.04, 0.2)])
+
+
+def tool_bow(fm, rng, v):
+    return mix(0.45, [(tone(160 * fm, 0.3, 0.08, (1, .6, .4, .3)), 0, 0.8),
+                      (whoosh(0.12, 2000, 7000, rng), 0.02, 0.4), (sweep(300 * fm, 170 * fm, 0.15, 0.06), 0, 0.4)])
+
+
+def tool_crossbow(fm, rng, v):
+    return mix(0.35, [(click(rng, 6, 3500), 0, 0.8), (tone(300 * fm, 0.15, 0.04, (1, .5)), 0.01, 0.6),
+                      (sweep(500 * fm, 250 * fm, 0.1, 0.04), 0.01, 0.4)])
+
+
+def tool_trident(fm, rng, v):
+    return mix(0.65, [(whoosh(0.35, 600, 4000, rng, False), 0, 0.7), (sweep(400 * fm, 150 * fm, 0.3, 0.12), 0, 0.4)])
+
+
+def tool_bucket_fill(fm, rng, v):
+    n = int(SR * 0.4)
+    swell = np.sin(np.pi * np.linspace(0, 1, n)) ** 2
+    parts = [(bp(noise(0.4, rng), 300, 1500) * swell, 0, 0.6)]
+    for i in range(4):
+        parts.append((sweep(250 * fm + i * 60, 520 * fm + i * 80, 0.08, 0.035), i * 0.07, 0.5))
+    return mix(0.5, parts)
+
+
+def tool_bucket_empty(fm, rng, v):
+    parts = [(lp(noise(0.4, rng), 1200) * env_exp(int(SR * 0.4), 0.15, 0.01), 0, 0.7)]
+    for i in range(3):
+        parts.append((sweep(520 * fm - i * 60, 260 * fm, 0.09, 0.04), 0.05 + i * 0.08, 0.5))
+    return mix(0.55, parts)
+
+
+def tool_flint_steel(fm, rng, v):
+    strike = bp(noise(0.07, rng), 3000, 9000) * env_exp(int(SR * 0.07), 0.025, 0.001)
+    strike2 = bp(noise(0.07, rng), 3000, 9000) * env_exp(int(SR * 0.07), 0.025, 0.001)
+    return mix(0.35, [(strike, 0, 0.7), (strike2, 0.1, 0.7), (click(rng, 3, 4000), 0, 0.4),
+                      (tone(3500 * fm, 0.05, 0.01), 0.1, 0.3)])
+
+
+
 # (kunci event, fungsi, target puncak)
 SOUNDS = [
     ("inventory.open", inventory_open, 0.9), ("inventory.close", inventory_close, 0.9),
@@ -318,6 +442,16 @@ SOUNDS = [
     ("combat.low_health", combat_low_health, 0.9),
     ("env.cave", env_cave, 0.7), ("env.underwater", env_underwater, 0.7),
     ("env.wind", env_wind, 0.7), ("env.night", env_night, 0.6),
+    ("armor.leather", armor_leather, 0.85), ("armor.chain", armor_chain, 0.85),
+    ("armor.iron", armor_iron, 0.9), ("armor.gold", armor_gold, 0.85),
+    ("armor.diamond", armor_diamond, 0.85), ("armor.netherite", armor_netherite, 0.95),
+    ("armor.turtle", armor_turtle, 0.9), ("armor.elytra", armor_elytra, 0.8),
+    ("armor.shield_block", armor_shield_block, 0.95),
+    ("tool.axe_strip", tool_axe_strip, 0.9), ("tool.shovel", tool_shovel, 0.85),
+    ("tool.hoe", tool_hoe, 0.85), ("tool.sweep", tool_sweep, 0.8),
+    ("tool.bow", tool_bow, 0.9), ("tool.crossbow", tool_crossbow, 0.9),
+    ("tool.trident", tool_trident, 0.85), ("tool.bucket_fill", tool_bucket_fill, 0.85),
+    ("tool.bucket_empty", tool_bucket_empty, 0.85), ("tool.flint_steel", tool_flint_steel, 0.85),
 ]
 
 
