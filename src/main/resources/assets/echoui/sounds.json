@@ -1,0 +1,200 @@
+{
+  "inventory.open": {
+    "sounds": [
+      "echoui:inventory/open_1",
+      "echoui:inventory/open_2"
+    ]
+  },
+  "inventory.close": {
+    "sounds": [
+      "echoui:inventory/close_1",
+      "echoui:inventory/close_2"
+    ]
+  },
+  "inventory.pickup": {
+    "sounds": [
+      "echoui:inventory/pickup_1",
+      "echoui:inventory/pickup_2"
+    ]
+  },
+  "inventory.place": {
+    "sounds": [
+      "echoui:inventory/place_1",
+      "echoui:inventory/place_2"
+    ]
+  },
+  "inventory.swap": {
+    "sounds": [
+      "echoui:inventory/swap_1",
+      "echoui:inventory/swap_2"
+    ]
+  },
+  "inventory.drop": {
+    "sounds": [
+      "echoui:inventory/drop_1",
+      "echoui:inventory/drop_2"
+    ]
+  },
+  "inventory.hotbar": {
+    "sounds": [
+      "echoui:inventory/hotbar_1",
+      "echoui:inventory/hotbar_2"
+    ]
+  },
+  "gui.open": {
+    "sounds": [
+      "echoui:gui/open_1",
+      "echoui:gui/open_2"
+    ]
+  },
+  "gui.close": {
+    "sounds": [
+      "echoui:gui/close_1",
+      "echoui:gui/close_2"
+    ]
+  },
+  "gui.slider": {
+    "sounds": [
+      "echoui:gui/slider_1",
+      "echoui:gui/slider_2"
+    ]
+  },
+  "gui.toast": {
+    "sounds": [
+      "echoui:gui/toast_1",
+      "echoui:gui/toast_2"
+    ]
+  },
+  "gui.chat": {
+    "sounds": [
+      "echoui:gui/chat_1",
+      "echoui:gui/chat_2"
+    ]
+  },
+  "gui.select": {
+    "sounds": [
+      "echoui:gui/select_1",
+      "echoui:gui/select_2"
+    ]
+  },
+  "button.click": {
+    "sounds": [
+      "echoui:button/click_1",
+      "echoui:button/click_2"
+    ]
+  },
+  "button.hover": {
+    "sounds": [
+      "echoui:button/hover_1",
+      "echoui:button/hover_2"
+    ]
+  },
+  "button.back": {
+    "sounds": [
+      "echoui:button/back_1",
+      "echoui:button/back_2"
+    ]
+  },
+  "button.confirm": {
+    "sounds": [
+      "echoui:button/confirm_1",
+      "echoui:button/confirm_2"
+    ]
+  },
+  "button.toggle_on": {
+    "sounds": [
+      "echoui:button/toggle_on_1",
+      "echoui:button/toggle_on_2"
+    ]
+  },
+  "button.toggle_off": {
+    "sounds": [
+      "echoui:button/toggle_off_1",
+      "echoui:button/toggle_off_2"
+    ]
+  },
+  "item.pickup": {
+    "sounds": [
+      "echoui:item/pickup_1",
+      "echoui:item/pickup_2"
+    ]
+  },
+  "item.xp": {
+    "sounds": [
+      "echoui:item/xp_1",
+      "echoui:item/xp_2"
+    ]
+  },
+  "item.break": {
+    "sounds": [
+      "echoui:item/break_1",
+      "echoui:item/break_2"
+    ]
+  },
+  "item.equip": {
+    "sounds": [
+      "echoui:item/equip_1",
+      "echoui:item/equip_2"
+    ]
+  },
+  "item.craft": {
+    "sounds": [
+      "echoui:item/craft_1",
+      "echoui:item/craft_2"
+    ]
+  },
+  "item.levelup": {
+    "sounds": [
+      "echoui:item/levelup_1",
+      "echoui:item/levelup_2"
+    ]
+  },
+  "combat.hit": {
+    "sounds": [
+      "echoui:combat/hit_1",
+      "echoui:combat/hit_2"
+    ]
+  },
+  "combat.crit": {
+    "sounds": [
+      "echoui:combat/crit_1",
+      "echoui:combat/crit_2"
+    ]
+  },
+  "combat.hurt": {
+    "sounds": [
+      "echoui:combat/hurt_1",
+      "echoui:combat/hurt_2"
+    ]
+  },
+  "combat.low_health": {
+    "sounds": [
+      "echoui:combat/low_health_1",
+      "echoui:combat/low_health_2"
+    ]
+  },
+  "env.cave": {
+    "sounds": [
+      "echoui:env/cave_1",
+      "echoui:env/cave_2"
+    ]
+  },
+  "env.underwater": {
+    "sounds": [
+      "echoui:env/underwater_1",
+      "echoui:env/underwater_2"
+    ]
+  },
+  "env.wind": {
+    "sounds": [
+      "echoui:env/wind_1",
+      "echoui:env/wind_2"
+    ]
+  },
+  "env.night": {
+    "sounds": [
+      "echoui:env/night_1",
+      "echoui:env/night_2"
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+.gradle/
+build/
+.idea/
+*.iml
+run/
+out/
+bin/
+.vscode/
+tools/__pycache__/
+# jar wrapper TIDAK boleh di-ignore
+!gradle/wrapper/gradle-wrapper.jar

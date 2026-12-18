@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "echoui",
+  "version": "${version}",
+  "name": "EchoUI",
+  "description": "Efek suara original untuk inventory, GUI, tombol, item, combat, dan lingkungan. Client-side dan ringan untuk HP.",
+  "authors": ["Rehenww"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["com.rehenww.echoui.EchoUIClient"]
+  },
+  "mixins": ["echoui.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
